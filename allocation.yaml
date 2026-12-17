@@ -156,7 +156,6 @@ rules:
   - "RULE-SET,mic,🎯 直连"
   - "RULE-SET,cnd,🎯 直连"
   - "RULE-SET,deny,REJECT"
- # - "GEOSITE,category-ads-all,REJECT"
   - "GEOSITE,geolocation-cn,🎯 直连"
   - "GEOSITE,cn,🎯 直连"
   - "GEOIP,CN,🎯 直连,no-resolve"
