@@ -1,0 +1,171 @@
+proxy-groups:
+  - name: 🌍 默认
+    type: smart
+    include-all: true
+    filter: '(?i)香港|日本|新加坡|韩国'
+    exclude-filter: '(?i)星链|蜂窝|家宽|2x'
+    exclude-type: direct
+    url: https://cp.cloudflare.com/generate_204
+    interval: 120
+    tolerance: 50
+    uselightgbm: true
+    # 权重配置：匹配到的节点名增加或降低对应权重值
+    policy-priority: "(?i)iKuuu:1.2;(?i)TAG:0.6;(?i)韩国:0.9;(?i)新加坡:0.8"
+
+  - name: 🌐 定向
+    type: smart
+    include-all: true
+    filter: '(?i)日本|\bjp\b'
+    exclude-filter: '(?i)星链|蜂窝'
+    exclude-type: direct
+    url: https://cp.cloudflare.com/generate_204
+    interval: 120
+    tolerance: 50
+    uselightgbm: true
+    #policy-priority: "(?i)TAG:0.6;(?i)专线|IEPL:1.2;(?i)家宽:0.8;(?i)游戏:0.7"
+
+  - name: 🎮 游戏
+    type: smart
+    include-all: true
+    filter: '(?i)日本|\bjp\b'
+    exclude-filter: '(?i)星链|蜂窝|家宽'
+    exclude-type: direct
+    url: https://cp.cloudflare.com/generate_204
+    interval: 120
+    tolerance: 50
+    uselightgbm: true
+    #policy-priority: "(?i)专线|IEPL:1.5;(?i)星链|蜂窝:0.5;(?i)家宽:0.8;(?i)游戏:1.3;(?i)TAG:1.2"
+
+  - name: 📹 视频
+    type: smart
+    include-all: true
+    filter: '(?i)^(?!.*tag).*(港|日本|新加坡|韩国|\b(?:hk|jp|sg)\b).*'
+    exclude-filter: '(?i)星链|蜂窝|家宽'
+    exclude-type: direct
+    url: https://cp.cloudflare.com/generate_204
+    interval: 120
+    tolerance: 50
+    uselightgbm: true
+    #policy-priority: "(?i)香港:1.0;(?i)IEPL:1.3;(?i)日本:1.2"
+
+  - name: 🇯🇵 日本
+    type: smart
+    include-all: true
+    filter: '(?i)^(?!.*tag).*(日本|\b(?:jp|japan)\b).*'
+    exclude-filter: '(?i)美国|\bus\b'
+    exclude-type: direct
+    url: https://cp.cloudflare.com/generate_204
+    interval: 120
+    tolerance: 50
+    uselightgbm: true
+
+  - name: 🇭🇰 香港
+    type: smart
+    include-all: true
+    filter: '(?i)^(?!.*tag).*(香港|\b(?:hk|hong kong)\b).*'
+    exclude-filter: '(?i)美国|\bus\b'
+    exclude-type: direct
+    url: https://cp.cloudflare.com/generate_204
+    interval: 120
+    tolerance: 50
+    uselightgbm: true
+
+  - name: 🇺🇸 美国
+    type: smart
+    include-all: true
+    filter: '(?i)美国|usa|united states'
+    exclude-filter: '(?i)星链|5X'
+    exclude-type: direct
+    url: https://cp.cloudflare.com/generate_204
+    interval: 120
+    tolerance: 50
+    uselightgbm: true
+    policy-priority: "(?i)iKuuu:1.2;(?i)1x:1.0;(?i)3x:0.8"
+
+  - name: 🎯 直连
+    type: select
+    proxies:
+      - DIRECT
+
+rule-providers:
+  lan:
+    url: https://raw.githubusercontent.com/DoveDeng57/OpenFile/main/lan.yaml
+    path: ./ruleset/lan.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+  specific:
+    url: https://raw.githubusercontent.com/DoveDeng57/OpenFile/main/specific.yaml
+    path: ./ruleset/specific.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+  game:
+    url: https://raw.githubusercontent.com/DoveDeng57/OpenFile/main/game.yaml
+    path: ./ruleset/game.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+  GFW:
+    url: https://raw.githubusercontent.com/DoveDeng57/OpenFile/main/GFW.yaml
+    path: ./ruleset/GFW.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+  mic:
+    url: https://raw.githubusercontent.com/DoveDeng57/OpenFile/main/mic.yaml
+    path: ./ruleset/mic.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+  cnd:
+    url: https://raw.githubusercontent.com/DoveDeng57/OpenFile/main/cnd.yaml
+    path: ./ruleset/cnd.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+  deny:
+    url: https://raw.githubusercontent.com/DoveDeng57/OpenFile/main/reject.yaml
+    path: ./ruleset/reject.yaml
+    behavior: classical
+    interval: 86400
+    format: yaml
+    type: http
+
+rules:
+  - "RULE-SET,lan,🎯 直连"
+  - "RULE-SET,game,🎮 游戏"
+  - "GEOSITE,steam@cn,🎯 直连"   # Steam 下载走国内 CDN，须在 category-games-!cn 之前
+  - "GEOSITE,category-games-!cn,🎮 游戏"
+  - "GEOSITE,youtube,📹 视频"
+  - "GEOSITE,category-ai-!cn,🌐 定向"
+  - "GEOSITE,google,🌐 定向"
+  - "RULE-SET,specific,🌐 定向"
+  - "GEOSITE,github,🌍 默认"
+  - "GEOSITE,category-dev-cn,🎯 直连"
+  - "GEOSITE,category-dev,🌍 默认"
+  - "GEOSITE,apple-cn,🎯 直连"   # Apple 国内 CDN 直连，须在 apple 之前
+  - "GEOSITE,apple,🌍 默认"
+  - "RULE-SET,GFW,🌍 默认"   # GFW 的精确域名须排在 mic 之前，否则微软条目会被 mic 大后缀直连吞掉
+  - "RULE-SET,mic,🎯 直连"
+  - "RULE-SET,cnd,🎯 直连"
+  - "RULE-SET,deny,REJECT"
+ # - "GEOSITE,category-ads-all,REJECT"
+  - "GEOSITE,geolocation-cn,🎯 直连"
+  - "GEOSITE,cn,🎯 直连"
+  - "GEOIP,CN,🎯 直连,no-resolve"
+  - "GEOIP,JP,🇯🇵 日本,no-resolve"
+  - "GEOIP,HK,🇭🇰 香港,no-resolve"
+  - "GEOIP,US,🇺🇸 美国,no-resolve"
+  - "IP-ASN,8075,🇺🇸 美国,no-resolve"
+  - "IP-ASN,12076,🇺🇸 美国,no-resolve"
+  - "IP-ASN,13335,🇺🇸 美国,no-resolve"
+  - "IP-ASN,17676,🇯🇵 日本,no-resolve"
+  - "GEOSITE,geolocation-!cn,🌍 默认"
+  - "MATCH,🌍 默认"
