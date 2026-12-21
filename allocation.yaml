@@ -160,7 +160,6 @@ rules:
   - "GEOSITE,cn,🎯 直连"
   - "GEOIP,CN,🎯 直连,no-resolve"
   - "GEOIP,JP,🇯🇵 日本,no-resolve"
-  - "GEOIP,HK,🇭🇰 香港,no-resolve"
   - "GEOIP,US,🇺🇸 美国,no-resolve"
   - "IP-ASN,8075,🇺🇸 美国,no-resolve"
   - "IP-ASN,12076,🇺🇸 美国,no-resolve"

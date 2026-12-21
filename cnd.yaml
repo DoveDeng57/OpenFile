@@ -56,3 +56,6 @@ payload:
   # 分享软件
   - DOMAIN-SUFFIX,xrfxw.com
   - DOMAIN-SUFFIX,flunz4aod.com
+
+  # 49.51.0.0/16 网段（腾讯云）
+  - IP-CIDR,49.51.0.0/16,no-resolve
