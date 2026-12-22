@@ -1,5 +1,5 @@
 payload:
-    #
+    # ======直连 =========
   # OneTrust Cookie 合规平台的 CDN
   - DOMAIN-SUFFIX,cookielaw.org
   # 授时服务器

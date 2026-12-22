@@ -1,15 +1,15 @@
 proxy-groups:
-  - name: 🌍 默认
+  - name: 🏷️ 优先
     type: smart
     include-all: true
-    filter: '(?i)香港|日本|新加坡|韩国'
-    exclude-filter: '(?i)星链|蜂窝|家宽|2x|x4|x5'
+    filter: '(?i)TAG.*(日本|香港|美国|\b(?:jp|hk|us)\b).*'
+    exclude-filter: '(?i)x4|x5'
     exclude-type: direct
     url: https://cp.cloudflare.com/generate_204
     interval: 120
     tolerance: 50
     uselightgbm: true
-    policy-priority: "(?i)iKuuu.*(日本|jp):1.5;(?i)iKuuu.*(香港|hk):1.3;(?i)TAG.*(日本|jp).*x1:1.25;(?i)TAG.*(日本|jp).*x2:0.9;(?i)TAG.*(日本|jp).*x3:0.8;(?i)iKuuu:1.2;(?i)TAG:0.6;(?i)韩国:0.9;(?i)新加坡:0.8"
+    policy-priority: "(?i)TAG.*(日本|jp).*x1:1.8;(?i)TAG.*(香港|hk).*x1:1.7;(?i)TAG.*(美国|us).*x1:1.6;(?i)TAG.*(日本|jp).*x2:1.0;(?i)TAG.*(香港|hk).*x2:0.95;(?i)TAG.*(美国|us).*x2:0.9;(?i)TAG.*(日本|jp).*x3:0.85;(?i)TAG.*(香港|hk).*x3:0.8;(?i)TAG.*(美国|us).*x3:0.75"
 
   - name: 🌐 定向
     type: smart
@@ -47,6 +47,18 @@ proxy-groups:
     uselightgbm: true
     policy-priority: "(?i)iKuuu.*(日本|jp):1.5;(?i)iKuuu.*(香港|hk):1.2;(?i)iKuuu:1.0"
 
+  - name: 🌍 默认
+    type: smart
+    include-all: true
+    filter: '(?i)香港|日本|新加坡|韩国'
+    exclude-filter: '(?i)星链|蜂窝|家宽|2x|x4|x5'
+    exclude-type: direct
+    url: https://cp.cloudflare.com/generate_204
+    interval: 120
+    tolerance: 50
+    uselightgbm: true
+    policy-priority: "(?i)iKuuu.*(日本|jp):1.5;(?i)iKuuu.*(香港|hk):1.3;(?i)TAG.*(日本|jp).*x1:1.25;(?i)TAG.*(日本|jp).*x2:0.9;(?i)TAG.*(日本|jp).*x3:0.8;(?i)iKuuu:1.2;(?i)TAG:0.6;(?i)韩国:0.9;(?i)新加坡:0.8"
+
   - name: 🇺🇸 美国
     type: smart
     include-all: true
@@ -58,18 +70,6 @@ proxy-groups:
     tolerance: 50
     uselightgbm: true
     policy-priority: "(?i)iKuuu:1.2;(?i)TAG.*x1:1.1;(?i)TAG.*x2:0.9;(?i)TAG.*x3:0.8;(?i)1x:1.0;(?i)3x:0.8"
-
-  - name: 🏷️ 优先
-    type: smart
-    include-all: true
-    filter: '(?i)TAG.*(日本|香港|美国|\b(?:jp|hk|us)\b).*'
-    exclude-filter: '(?i)x4|x5'
-    exclude-type: direct
-    url: https://cp.cloudflare.com/generate_204
-    interval: 120
-    tolerance: 50
-    uselightgbm: true
-    policy-priority: "(?i)TAG.*(日本|jp).*x1:1.8;(?i)TAG.*(香港|hk).*x1:1.7;(?i)TAG.*(美国|us).*x1:1.6;(?i)TAG.*(日本|jp).*x2:1.0;(?i)TAG.*(香港|hk).*x2:0.95;(?i)TAG.*(美国|us).*x2:0.9;(?i)TAG.*(日本|jp).*x3:0.85;(?i)TAG.*(香港|hk).*x3:0.8;(?i)TAG.*(美国|us).*x3:0.75"
 
   - name: 🎯 直连
     type: select
@@ -105,9 +105,9 @@ rule-providers:
     interval: 86400
     format: yaml
     type: http
-  mic:
-    url: https://raw.githubusercontent.com/DoveDeng57/OpenFile/main/mic.yaml
-    path: ./ruleset/mic.yaml
+  usa:
+    url: https://raw.githubusercontent.com/DoveDeng57/OpenFile/main/usa.yaml
+    path: ./ruleset/usa.yaml
     behavior: classical
     interval: 86400
     format: yaml
@@ -142,15 +142,11 @@ rules:
   - "GEOSITE,apple-cn,🎯 直连"   # Apple 国内 CDN 直连，须在 apple 之前
   - "GEOSITE,apple,🌍 默认"
   - "RULE-SET,GFW,🌍 默认"   # GFW 的精确域名须排在 mic 之前，否则微软条目会被 mic 大后缀直连吞掉
-  - "RULE-SET,mic,🎯 直连"
   - "RULE-SET,cnd,🎯 直连"
   - "RULE-SET,deny,REJECT"
   - "GEOSITE,geolocation-cn,🎯 直连"
   - "GEOSITE,cn,🎯 直连"
   - "GEOIP,CN,🎯 直连,no-resolve"
-  - "GEOIP,US,🇺🇸 美国,no-resolve"
-  - "IP-ASN,8075,🇺🇸 美国,no-resolve"
-  - "IP-ASN,12076,🇺🇸 美国,no-resolve"
-  - "IP-ASN,13335,🇺🇸 美国,no-resolve"
+  - "RULE-SET,usa,🇺🇸 美国"
   - "GEOSITE,geolocation-!cn,🌍 默认"
   - "MATCH,🌍 默认"

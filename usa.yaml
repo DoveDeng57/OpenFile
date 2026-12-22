@@ -1,0 +1,6 @@
+payload:
+  # =======美     国==================
+  - "GEOIP,US,no-resolve"
+  - "IP-ASN,8075,no-resolve"
+  - "IP-ASN,12076,no-resolve"
+  - "IP-ASN,13335,no-resolve"
