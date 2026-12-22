@@ -62,7 +62,7 @@ proxy-groups:
   - name: 🏷️ 优先
     type: smart
     include-all: true
-    filter: '(?i)^TAG.*(日本|香港|美国|\b(?:jp|hk|us)\b).*'
+    filter: '(?i)TAG.*(日本|香港|美国|\b(?:jp|hk|us)\b).*'
     exclude-filter: '(?i)x4|x5'
     exclude-type: direct
     url: https://cp.cloudflare.com/generate_204
